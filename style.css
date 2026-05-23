@@ -1,0 +1,205 @@
+   /* ===== RESET & BASE ===== */
+    /* Box-sizing on every element makes width/height calculations predictable.
+       Margin and padding are removed from all elements to start from a clean slate. */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Improve font rendering on macOS and iOS */
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===== DESIGN TOKENS ===== */
+    /* All values come directly from the style-guide.md.
+       Custom properties allow us to change the entire look by editing a single place. */
+    :root {
+      /* Colors */
+      --color-yellow: hsl(47, 88%, 63%);
+      --color-white: hsl(0, 0%, 100%);
+      --color-grey: hsl(0, 0%, 50%);
+      --color-black: hsl(0, 0%, 7%);
+
+      /* Typography */
+      --font-family: 'Figtree', sans-serif;
+      --font-weight-medium: 500;
+      --font-weight-extra-bold: 800;
+      --font-size-body: 1rem;      /* 16px – paragraph */
+      --font-size-small: 0.875rem; /* 14px – category, date */
+      --font-size-heading: 1.5rem; /* 24px – card title */
+
+      /* Spacing scale (8px base unit) */
+      --space-100: 0.5rem;  /* 8px */
+      --space-150: 0.75rem; /* 12px */
+      --space-200: 1rem;    /* 16px */
+      --space-300: 1.5rem;  /* 24px */
+      --space-400: 2rem;    /* 32px */
+
+      /* Card specific */
+      --card-max-width: 24rem;          /* 384px */
+      --card-border-radius: 1.25rem;    /* 20px */
+      --card-shadow: 0.5rem 0.5rem 0 0 var(--color-black); /* solid black shadow */
+
+      /* Interactive element transitions */
+      --transition-duration: 0.2s;
+      --transition-easing: ease-in-out;
+    }
+
+    /* ===== GLOBAL STYLES ===== */
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-body);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--color-black);
+      background-color: var(--color-yellow);
+
+      /* Perfect centering of the card – same technique as the QR component */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: var(--space-300);
+    }
+
+    /* ===== CARD COMPONENT ===== */
+    .card {
+      max-width: var(--card-max-width);
+      background-color: var(--color-white);
+      border-radius: var(--card-border-radius);
+      /* The solid shadow is part of the challenge's distinctive style */
+      box-shadow: var(--card-shadow);
+      /* Border added to make the shadow blend correctly with the card edge */
+      border: 1px solid var(--color-black);
+      padding: var(--space-300);
+      /* Prevents the image from breaking the border-radius */
+      overflow: hidden;
+
+      /* A subtle transition for any future interactive states */
+      transition: box-shadow var(--transition-duration) var(--transition-easing);
+    }
+
+    /* ===== CARD IMAGE ===== */
+    .card__image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.625rem; /* 10px */
+      margin-bottom: var(--space-300);
+    }
+
+    /* ===== CARD CONTENT ===== */
+    .card__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-150);
+    }
+
+    /* Category badge */
+    .card__category {
+      display: inline-block;
+      width: fit-content;
+       /* Only takes the width of its content */
+      background-color: var(--color-yellow);
+      padding: var(--space-100) var(--space-150);
+      border-radius: 0.25rem; /* 4px */
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-extra-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Date */
+    .card__date {
+      font-size: var(--font-size-small);
+      color: var(--color-black);
+      font-weight: 600
+    }
+
+    /* ---- TITLE (the h2 itself has no color/underline) ---- */
+    .card__title {
+      font-size: var(--font-size-heading);
+      font-weight: var(--font-weight-extra-bold);
+      line-height: 1.2;
+      /* color removed – let the anchor handle it */
+    }
+
+    /* ---- ANCHOR INSIDE TITLE – full control ---- */
+    .card__title-link {
+      color: var(--color-black);
+      text-decoration: none;
+      transition: color var(--transition-duration) var(--transition-easing);
+    }
+
+    .card__title-link:hover {
+      color: var(--color-yellow);
+    }
+
+    .card__title-link:focus-visible {
+      color: var(--color-yellow);
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+    }
+
+    /* Active state (click) bhi yellow – browser ka red override */
+    .card__title-link:active {
+      color: var(--color-yellow);
+    }
+    /* Description */
+    .card__description {
+      font-size: var(--font-size-body);
+      color: var(--color-grey);
+      line-height: 1.5;
+    }
+
+    /* ===== AUTHOR SECTION ===== */
+    .card__author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-150);
+      margin-top: var(--space-300);
+    }
+
+    .card__author-avatar {
+      width: 2rem; /* 32px */
+      height: 2rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .card__author-name {
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-extra-bold);
+      color: var(--color-black);
+    }
+
+    /* ===== FOCUS & ACCESSIBILITY ===== */
+    /* Ensure any keyboard-navigable element has a visible focus ring */
+    .card__title:focus-visible {
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+    }
+
+    /* ===== RESPONSIVE ADJUSTMENTS ===== */
+    /* On very small screens, reduce the overall size a bit */
+    @media (max-width: 375px) {
+      .card {
+        padding: var(--space-200);
+      }
+
+      .card__title {
+        font-size: 1.25rem; /* 20px */
+      }
+    }
+
+    /* Ensure the card never touches the screen edges */
+    @media (max-width: 360px) {
+      body {
+        padding: var(--space-200);
+      }
+    }

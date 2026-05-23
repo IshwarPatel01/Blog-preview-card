@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Mentor | Blog preview card</title>
+
+  <!-- Preconnect to Google Fonts for a faster initial connection -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Load the required font family (Figtree) with the exact weights used in the design -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&display=swap"
+    rel="stylesheet"
+  />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <article class="card">
+      <!-- The illustration image -->
+      <img
+        class="card__image"
+        src="https://raw.githubusercontent.com/dipto0321/blog-preview-card/main/assets/images/illustration-article.svg"
+        alt="Abstract geometric illustration for the blog article"
+        width="336"
+        height="200"
+      />
+
+      <div class="card__content">
+        <!-- Category badge -->
+        <span class="card__category">Learning</span>
+
+        <!-- Publication date -->
+        <time class="card__date" datetime="2023-12-21">
+          Published 21 Dec 2023
+        </time>
+
+        <!-- Blog title (the main interactive element) -->
+        <h2 class="card__title">
+          <a href="#" class="card__title-link">HTML & CSS foundations</a>
+        </h2>
+
+        <!-- Short description -->
+        <p class="card__description">
+          These languages are the backbone of every website, defining structure, content, and presentation.
+        </p>
+      </div>
+
+      <!-- Author information -->
+      <footer class="card__author">
+        <img
+          class="card__author-avatar"
+          src="https://raw.githubusercontent.com/dipto0321/blog-preview-card/main/assets/images/image-avatar.webp"
+          alt="Greg Hooper"
+          width="32"
+          height="32"
+        />
+        <span class="card__author-name">Greg Hooper</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
